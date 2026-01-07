@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{bed80d7f-2b49-4c1e-8d11-368d4c67c4a2}">
+		<property name="name">
+			<value>Engine_Load</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{a0e4be20-69f2-47ee-9bfa-31f599236b0b}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{a0e4be20-69f2-47ee-9bfa-31f599236b0b}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

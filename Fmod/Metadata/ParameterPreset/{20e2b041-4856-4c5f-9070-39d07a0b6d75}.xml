@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{20e2b041-4856-4c5f-9070-39d07a0b6d75}">
+		<property name="name">
+			<value>Turbo_Wastegate</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{c6d0caeb-9915-43f1-aff3-d32dd10f3fc1}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{c6d0caeb-9915-43f1-aff3-d32dd10f3fc1}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

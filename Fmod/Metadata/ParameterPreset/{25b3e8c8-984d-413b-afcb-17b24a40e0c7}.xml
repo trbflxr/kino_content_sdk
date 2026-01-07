@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{25b3e8c8-984d-413b-afcb-17b24a40e0c7}">
+		<property name="name">
+			<value>Turbo_Boost</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{555b095d-3e3c-4dff-af71-908a854913c2}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{555b095d-3e3c-4dff-af71-908a854913c2}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="seekSpeedAsymmetric">
+			<value>true</value>
+		</property>
+	</object>
+</objects>

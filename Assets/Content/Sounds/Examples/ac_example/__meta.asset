@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7712bdcf2edb4018839fa59f995cd56b, type: 3}
+  m_Name: __meta
+  m_EditorClassIdentifier: 
+  SelectedToBuild: 1
+  Name: ac_example
+  Id: 8296984476454486016
+  SoundBank:
+    guid_: 4e2f46847160e3a4d80e6a1096ad2e4c
+  Guids: {fileID: 4900000, guid: 335fe5686ecf0004b9d187833da72c30, type: 3}
+  BankType: 2
+  Version: 100
+  Description: 'ac example sound bank
+
+    works for the AE86 Trueno and the Kino
+    1JZ swap
+
+'
+  Sounds:
+  - rid: 223633141250392064
+  - rid: 223633141250392065
+  - rid: 223633141250392066
+  references:
+    version: 2
+    RefIds:
+    - rid: 223633141250392064
+      type: {class: EngineSoundMeta, ns: Editor, asm: Assembly-CSharp-Editor}
+      data:
+        Key: engine
+        Rpm:
+          ExtEvent: '{5fdbe5d7-17e3-4465-8eb3-8907d258c70a}'
+          ExtBaseVolume: 1
+          IntEvent: '{b0b4d0ad-e7f6-43d2-bb85-ce578a596b96}'
+          IntBaseVolume: 1
+        Limiter:
+          ExtEvent: '{08efac47-cc16-4a10-b73e-fed5a2bf9320}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Targets: 030000004e040000
+    - rid: 223633141250392065
+      type: {class: TurboSoundMeta, ns: Editor, asm: Assembly-CSharp-Editor}
+      data:
+        Key: turbo
+        Boost:
+          ExtEvent: '{c76e2923-cf98-425c-9c4e-22a20ac0891f}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Bov:
+          ExtEvent: 
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+    - rid: 223633141250392066
+      type: {class: ExhaustSoundMeta, ns: Editor, asm: Assembly-CSharp-Editor}
+      data:
+        Key: exhaust
+        Pop:
+          ExtEvent: '{431fb779-148d-4b16-aaab-52eeb2c65640}'
+          ExtBaseVolume: 1
+          IntEvent: '{b3bfdbea-1234-4187-a7ae-7d4cdd7733d9}'
+          IntBaseVolume: 1
+        FlatShift:
+          ExtEvent: 
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Fire:
+          ExtEvent: 
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1

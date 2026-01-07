@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{130802a2-1065-4d7f-bc59-765195e4e3cd}">
+		<property name="name">
+			<value>Throttle</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{45bc49d3-4969-4ec0-957e-7f512cf3b12f}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{45bc49d3-4969-4ec0-957e-7f512cf3b12f}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

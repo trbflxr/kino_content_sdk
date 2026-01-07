@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{bf9efb68-acc0-4a77-b449-b0f50f256efe}">
+		<property name="assetPath">
+			<value>Turbo/jet_low.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>8.5217233560090708</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{e5775efa-f7ec-4f32-bfae-5a0964559d80}</destination>
+		</relationship>
+	</object>
+</objects>

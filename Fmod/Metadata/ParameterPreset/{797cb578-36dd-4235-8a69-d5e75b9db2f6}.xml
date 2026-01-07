@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{797cb578-36dd-4235-8a69-d5e75b9db2f6}">
+		<property name="name">
+			<value>Turbo_BOV</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{926beb60-5b00-4e9b-9f2f-c0488216ab00}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{926beb60-5b00-4e9b-9f2f-c0488216ab00}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

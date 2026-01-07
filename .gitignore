@@ -22,5 +22,9 @@ Build
 *.blend1
 *.blend1.meta
 
+# fmod
+Fmod/.*
+Fmod/Build
+
 #osx
 .DS_Store

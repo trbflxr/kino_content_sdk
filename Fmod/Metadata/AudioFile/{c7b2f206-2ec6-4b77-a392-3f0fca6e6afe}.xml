@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{c7b2f206-2ec6-4b77-a392-3f0fca6e6afe}">
+		<property name="assetPath">
+			<value>Engines/v10/TAG_Viper_Loop07_off_ex.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.7591458333333332</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{e5775efa-f7ec-4f32-bfae-5a0964559d80}</destination>
+		</relationship>
+	</object>
+</objects>

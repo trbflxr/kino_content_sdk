@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="EncodableAsset" id="{a46f577a-a87b-4626-b0a4-c5322fd5fe21}">
+		<property name="assetPath">
+			<value>Supercharger/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{e5775efa-f7ec-4f32-bfae-5a0964559d80}</destination>
+		</relationship>
+	</object>
+</objects>

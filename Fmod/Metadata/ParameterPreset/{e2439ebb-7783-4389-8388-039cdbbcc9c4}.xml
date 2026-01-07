@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{e2439ebb-7783-4389-8388-039cdbbcc9c4}">
+		<property name="name">
+			<value>Turbo_RPM</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{940a6b89-0576-439c-ba17-efd3a98ebabe}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{940a6b89-0576-439c-ba17-efd3a98ebabe}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

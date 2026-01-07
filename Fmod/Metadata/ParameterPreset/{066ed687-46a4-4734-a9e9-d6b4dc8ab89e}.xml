@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{066ed687-46a4-4734-a9e9-d6b4dc8ab89e}">
+		<property name="name">
+			<value>SpeedMPH</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{a80fda9c-97ec-47f2-924a-a8391dff1ff6}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{a80fda9c-97ec-47f2-924a-a8391dff1ff6}">
+		<property name="maximum">
+			<value>200</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

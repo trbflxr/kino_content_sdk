@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7712bdcf2edb4018839fa59f995cd56b, type: 3}
+  m_Name: __meta
+  m_EditorClassIdentifier: 
+  SelectedToBuild: 1
+  Name: kino_example
+  Id: 3334470357212987392
+  SoundBank:
+    guid_: b6032137c35a7c34c96803755d0cf757
+  Guids: {fileID: 4900000, guid: 13050be038d1dd84ab611a70739e8638, type: 3}
+  BankType: 1
+  Version: 100
+  Description: 'example kino bank
+
+    works for the AE86 Trueno and the Kino 1JZ
+    swap'
+  Sounds:
+  - rid: 7516168589931446526
+  - rid: 7516168589931446527
+  - rid: 7516168650438475831
+  - rid: 223633141250392067
+  references:
+    version: 2
+    RefIds:
+    - rid: 223633141250392067
+      type: {class: ExhaustSoundMeta, ns: Editor, asm: Assembly-CSharp-Editor}
+      data:
+        Key: exhaust
+        Pop:
+          ExtEvent: '{55128566-2ca9-464e-8317-97005f015803}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        FlatShift:
+          ExtEvent: '{96bce52e-1494-40ae-85d0-6ceb38d95949}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Fire:
+          ExtEvent: '{e1f04aa2-3ab2-4a5e-a713-173ac52dbea8}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+    - rid: 7516168589931446526
+      type: {class: EngineSoundMeta, ns: Editor, asm: Assembly-CSharp-Editor}
+      data:
+        Key: engine
+        Rpm:
+          ExtEvent: '{93964855-f3ad-4886-8779-838b3307e74a}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Limiter:
+          ExtEvent: '{c966cf10-041c-4bb9-9d7d-47256357a54d}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Targets: 030000004e040000
+    - rid: 7516168589931446527
+      type: {class: TurboSoundMeta, ns: Editor, asm: Assembly-CSharp-Editor}
+      data:
+        Key: turbo
+        Boost:
+          ExtEvent: '{448ca432-08da-4e27-86fc-e9ec0fa23646}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Bov:
+          ExtEvent: '{0027f25a-5657-4bf5-8753-3a3c701893ab}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+    - rid: 7516168650438475831
+      type: {class: TurboSoundMeta, ns: Editor, asm: Assembly-CSharp-Editor}
+      data:
+        Key: goofy_supercharger
+        Boost:
+          ExtEvent: '{125e7cf3-06f6-429b-93ce-1e6666981d74}'
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1
+        Bov:
+          ExtEvent: 
+          ExtBaseVolume: 1
+          IntEvent: 
+          IntBaseVolume: 1

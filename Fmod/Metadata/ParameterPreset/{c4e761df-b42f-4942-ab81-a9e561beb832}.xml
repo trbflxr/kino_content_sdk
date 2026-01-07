@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{c4e761df-b42f-4942-ab81-a9e561beb832}">
+		<property name="name">
+			<value>Engine_RPM</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{b52f86eb-ab0d-4a7c-9aa7-aad8c5aa5dc2}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{b52f86eb-ab0d-4a7c-9aa7-aad8c5aa5dc2}">
+		<property name="maximum">
+			<value>10000</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

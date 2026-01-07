@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{63a2f091-69ec-4cdd-bb4c-02d00862a9e5}">
+		<property name="name">
+			<value>Engine_HP</value>
+		</property>
+		<relationship name="folder">
+			<destination>{935e7ebe-2e0e-4dba-87cf-e21d3e224f69}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{f5399d0f-c5eb-456a-8135-152268ff11af}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{f5399d0f-c5eb-456a-8135-152268ff11af}">
+		<property name="minimum">
+			<value>-1</value>
+		</property>
+		<property name="maximum">
+			<value>1500</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

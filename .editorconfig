@@ -63,3 +63,8 @@ ij_json_space_before_comma = false
 ij_json_spaces_within_braces = false
 ij_json_spaces_within_brackets = false
 ij_json_wrap_long_lines = false
+
+[*.cs]
+csharp_wrap_object_and_collection_initializer_style = chop_always
+csharp_max_initializer_elements_on_line = 1
+csharp_keep_existing_arrangement = true

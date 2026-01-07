@@ -8,22 +8,27 @@ namespace Editor {
 			GetWindow(typeof(CarPartsTool));
 		}
 
-		[MenuItem("Kino/Sticker packs tool", false, 1)]
+		[MenuItem("Kino/Car Sounds build tool", false, 1)]
+		public static void OpenSoundsWindow() {
+			GetWindow(typeof(CarSoundsTool));
+		}
+
+		[MenuItem("Kino/Sticker packs tool", false, 2)]
 		public static void OpenStickersWindow() {
 			GetWindow(typeof(StickerPacksTool));
 		}
 
-		[MenuItem("Kino/Custom Objects tool", false, 2)]
+		[MenuItem("Kino/Custom Objects tool", false, 3)]
 		public static void OpenObjectsWindow() {
 			GetWindow(typeof(CustomObjectsTool));
 		}
 
-		[MenuItem("Kino/Maps tool", false, 3)]
+		[MenuItem("Kino/Maps tool", false, 4)]
 		public static void OpenMapsWindow() {
 			GetWindow(typeof(MapsTool));
 		}
 
-		[MenuItem("Kino/Garage tool", false, 4)]
+		[MenuItem("Kino/Garage tool", false, 5)]
 		public static void OpenGarageBuilderWindow() {
 			GetWindow(typeof(GarageTool));
 		}

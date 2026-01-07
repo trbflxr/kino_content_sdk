@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{a2c162b8-55f9-45d5-8991-ff88549aa617}">
+		<property name="assetPath">
+			<value>Engines/v10/viper_onmid.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>5.9894104308390022</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{e5775efa-f7ec-4f32-bfae-5a0964559d80}</destination>
+		</relationship>
+	</object>
+</objects>

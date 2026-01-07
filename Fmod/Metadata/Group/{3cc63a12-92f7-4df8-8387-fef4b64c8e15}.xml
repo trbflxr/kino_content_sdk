@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="MixerGroup" id="{3cc63a12-92f7-4df8-8387-fef4b64c8e15}">
+		<property name="name">
+			<value>Collisions</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{9e1c1f37-3de2-4627-a290-ea042ab50ff6}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{3609e015-c715-4625-a5cf-1a2688e95fe4}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{005f766a-0f0e-4a61-9af0-595b1326de67}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{9e1c1f37-3de2-4627-a290-ea042ab50ff6}">
+		<relationship name="effects">
+			<destination>{aa68e083-29b4-42fe-a4a8-a11667937853}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{3609e015-c715-4625-a5cf-1a2688e95fe4}" />
+	<object class="MixerBusFader" id="{aa68e083-29b4-42fe-a4a8-a11667937853}" />
+</objects>

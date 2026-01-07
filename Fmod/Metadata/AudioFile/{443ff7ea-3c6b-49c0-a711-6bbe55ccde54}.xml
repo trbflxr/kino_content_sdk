@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{443ff7ea-3c6b-49c0-a711-6bbe55ccde54}">
+		<property name="assetPath">
+			<value>Exhaust/VEHICLE_EXTRAS_LO_2_EXHAUST_POP_03.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>32.0040016</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.10704911886014248</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{e5775efa-f7ec-4f32-bfae-5a0964559d80}</destination>
+		</relationship>
+	</object>
+</objects>
