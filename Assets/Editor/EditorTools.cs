@@ -70,6 +70,10 @@ namespace Editor {
 
 			GUI.enabled = false;
 
+			var richBold = new GUIStyle(EditorStyles.boldLabel) {
+				richText = true
+			};
+
 			GUILayout.Label("Author name:", EditorStyles.boldLabel);
 			EditorGUILayout.TextField(authorMeta_.Name);
 
@@ -78,6 +82,9 @@ namespace Editor {
 
 			GUILayout.Label("Author DiscordID:", EditorStyles.boldLabel);
 			EditorGUILayout.LongField((long) authorMeta_.DiscordId);
+
+			var profilesColor = authorMeta_.AllowViewProfiles ? "green" : "red";
+			GUILayout.Label($"Profiles visible: [<color={profilesColor}>{authorMeta_.AllowViewProfiles}</color>]", richBold);
 
 			GUILayout.Space(OFFSET);
 

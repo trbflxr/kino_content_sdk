@@ -124,6 +124,7 @@ namespace Editor {
 			writer.Write(proxy.Id);
 			writer.Write(author.SteamId);
 			writer.Write(author.DiscordId);
+			writer.Write(author.AllowViewProfiles);
 			writer.Write(fileContent);
 		}
 

@@ -18,6 +18,9 @@ namespace Editor {
 		[Tooltip("Author's DiscordID, look for a button if you don't know how to get it")]
 		public ulong DiscordId;
 
+		[Tooltip("Allow users to view your Steam and Discord profiles\nYour Discord profile will only be visible if the user is on your friends list or you share a Discord server, like Kino")]
+		public bool AllowViewProfiles = true;
+
 		public override bool Validate() {
 			if (string.IsNullOrWhiteSpace(Name)) {
 				Debug.LogError("Kino: Author's name cannot be empty");

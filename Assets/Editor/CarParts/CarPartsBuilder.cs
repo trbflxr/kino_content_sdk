@@ -149,6 +149,7 @@ namespace Editor {
 			writer.Write(meta.Id);
 			writer.Write(author.SteamId);
 			writer.Write(author.DiscordId);
+			writer.Write(author.AllowViewProfiles);
 			writer.Write(fileContent.Length);
 			writer.Write(fileContent);
 		}

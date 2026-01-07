@@ -122,6 +122,7 @@ namespace Editor {
 			writer.Write(meta.Version);
 			writer.Write(author.SteamId);
 			writer.Write(author.DiscordId);
+			writer.Write(author.AllowViewProfiles);
 			writer.Write(encryptedData.Length);
 			writer.Write(encryptedData);
 		}
