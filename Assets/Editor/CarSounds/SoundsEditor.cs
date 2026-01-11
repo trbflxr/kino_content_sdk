@@ -17,6 +17,8 @@ namespace Editor {
 
 		private ReorderableList list_;
 
+		private GUIStyle richBoldStyle_;
+
 		public SoundPackEditor() : base(false) { }
 
 		private void OnEnable() {
@@ -29,6 +31,11 @@ namespace Editor {
 					return;
 				}
 			}
+
+			richBoldStyle_ = new GUIStyle(EditorStyles.boldLabel) {
+				richText = true,
+				wordWrap = true
+			};
 
 			idProp_ = serializedObject.FindProperty("Id");
 			nameProp_ = serializedObject.FindProperty("Name");
@@ -103,6 +110,25 @@ namespace Editor {
 			EditorGUILayout.PropertyField(idProp_);
 			EditorGUILayout.PropertyField(nameProp_);
 			EditorGUILayout.PropertyField(bankTypeProp_);
+
+			if (bankTypeProp_.intValue != (int) SoundBankType.Kino) {
+				EditorGUILayout.Space(8);
+
+				var content = new GUIContent(
+					"Sound conversions from other games are intended for <color=yellow>personal use</color> only.\n"
+					+ "Sharing those sounds publicly is only allowed if you have permission from the original mod's author.\n"
+					+ "If someone files a complaint about you sharing stolen content, you can get <color=red>banned</color> from sharing and(or) from the mod."
+				);
+
+				float width = EditorGUIUtility.currentViewWidth - 40f;
+				float height = richBoldStyle_.CalcHeight(content, width);
+
+				var rect = EditorGUILayout.GetControlRect(false, height);
+				EditorGUI.LabelField(rect, content, richBoldStyle_);
+
+				EditorGUILayout.Space(8);
+			}
+
 			EditorGUILayout.PropertyField(bankProp_);
 			EditorGUILayout.PropertyField(guidsProp_);
 			EditorGUILayout.PropertyField(versionProp_);
