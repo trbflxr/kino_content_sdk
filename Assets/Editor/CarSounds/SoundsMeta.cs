@@ -26,15 +26,15 @@ namespace Editor {
 	public abstract class SoundEventRefBase {
 		public string ExtEvent;
 
-		[Range(0.5f, 2.0f)]
+		[Range(0.3f, 1.5f)]
 		[Tooltip("The base volume the event will play at.\nPlease set the volume so it’s comparable to the game’s default audio")]
-		public float ExtBaseVolume = 1.0f;
+		public float ExtBaseVolume = 0.7f;
 
 		public string IntEvent;
 
-		[Range(0.5f, 2.0f)]
+		[Range(0.3f, 1.5f)]
 		[Tooltip("The base volume the event will play at.\nPlease set the volume so it’s comparable to the game’s default audio")]
-		public float IntBaseVolume = 1.0f;
+		public float IntBaseVolume = 0.7f;
 
 		public virtual bool Validate(out string error) {
 			error = null;
