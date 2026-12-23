@@ -50,10 +50,19 @@ namespace Editor {
 	}
 
 	public enum PilotSlot {
-		Body, Helmet, Gloves, Boots, NeckGuard
+		Body, Helmet, Gloves, Boots, NeckGuard, Character
 	}
 
-	// Names must match the tokens used by the game body meshes
+	[Flags]
+	public enum PilotBlockedSlots {
+		Helmet = 1 << PilotSlot.Helmet,
+		Gloves = 1 << PilotSlot.Gloves,
+		Boots = 1 << PilotSlot.Boots,
+		NeckGuard = 1 << PilotSlot.NeckGuard,
+
+		All = Helmet | Gloves | Boots | NeckGuard
+	}
+
 	public enum PilotBodyVariant {
 		None, Helmet, Gloves, Boots
 	}
@@ -107,6 +116,8 @@ namespace Editor {
 			public int Id;
 			public int PilotSlot;
 			public string BodyVariantToken;
+			public int BlockedSlots;
+			public Vector3 SeatOffset;
 			public int ReplacementId;
 			public string FilePath;
 			public string FilePathAlt;
@@ -135,12 +146,21 @@ namespace Editor {
 		         + "Must match the type of the pack.")]
 		public PartType Type = PartType.Undefined;
 
-		[Tooltip("Wardrobe slot for this skinned pilot prefab. Bones must match the pilot rig by name.")]
+		[Tooltip("Wardrobe slot for this skinned pilot prefab. Bones must match the pilot rig by name.\n"
+		         + "Character replaces the whole pilot and uses its own skeleton with a Humanoid avatar.")]
 		public PilotSlot PilotSlot;
 
 		[Tooltip("Keep None unless the body clips through this item.\n"
 		         + "Asks the body to use a mesh variant made for such items, if it has one.")]
 		public PilotBodyVariant BodyVariant;
+
+		[Tooltip("Slots that can't be used while this character is equipped.\n"
+		         + "Items in other slots stay on the character. The suit is always replaced.")]
+		public PilotBlockedSlots BlockedSlots = PilotBlockedSlots.All;
+
+		[Tooltip("Offset of the character in the car seat, in meters.\n"
+		         + "X - right, Y - up, Z - forward.")]
+		public Vector3 SeatOffset = Vector3.zero;
 
 		[Tooltip("Part prefab, can't be null")]
 		public GameObject Prefab;
@@ -236,8 +256,12 @@ namespace Editor {
 				return false;
 			}
 
+			if (PilotSlot == PilotSlot.Character && !ValidateCharacter()) {
+				return false;
+			}
+
 			var skins = Prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-			if (skins.Length == 0 || (PilotSlot != PilotSlot.Body && skins.Length != 1)) {
+			if (skins.Length == 0 || (PilotSlot is not (PilotSlot.Body or PilotSlot.Character) && skins.Length != 1)) {
 				Debug.LogWarning($"Kino: {Name} requires one skinned renderer (body parts can have multiple variants)");
 				return false;
 			}
@@ -254,6 +278,31 @@ namespace Editor {
 			}
 
 			return PilotSlot != PilotSlot.Body || ValidateBodyVariants(skins);
+		}
+
+		private bool ValidateCharacter() {
+			var animator = Prefab.GetComponent<Animator>();
+			if (!animator || !animator.avatar || !animator.avatar.isValid || !animator.avatar.isHuman) {
+				Debug.LogWarning($"Kino: {Name} requires an Animator with a valid Humanoid avatar on the prefab root");
+				return false;
+			}
+
+			if (!animator.hasTransformHierarchy) {
+				Debug.LogWarning($"Kino: {Name} has no bones in the hierarchy, disable 'Optimize Game Objects' in the model import settings");
+				return false;
+			}
+
+			if (Prefab.transform.localScale != Vector3.one) {
+				Debug.LogWarning($"Kino: {Name} root scale must be 1, change the scale in the model import settings");
+				return false;
+			}
+
+			if (Prefab.GetComponent<Renderer>()) {
+				Debug.LogWarning($"Kino: {Name} has a renderer on the prefab root, move it to a child object");
+				return false;
+			}
+
+			return true;
 		}
 
 		private bool ValidateBodyVariants(SkinnedMeshRenderer[] skins) {
@@ -446,7 +495,9 @@ namespace Editor {
 					FilePath = part.FilePath,
 					FilePathAlt = Type == PackType.PilotClothing ? string.Empty : part.FilePathAlt,
 					PilotSlot = (int) part.PilotSlot,
-					BodyVariantToken = part.PilotSlot == PilotSlot.Body || part.BodyVariant == PilotBodyVariant.None ? string.Empty : part.BodyVariant.ToString(),
+					BodyVariantToken = part.PilotSlot is PilotSlot.Body or PilotSlot.Character || part.BodyVariant == PilotBodyVariant.None ? string.Empty : part.BodyVariant.ToString(),
+					BlockedSlots = part.PilotSlot == PilotSlot.Character ? (int) (part.BlockedSlots & PilotBlockedSlots.All) : 0,
+					SeatOffset = part.PilotSlot == PilotSlot.Character ? part.SeatOffset : Vector3.zero,
 					IconPath = string.Empty,
 					Id = part.Id,
 					ReplacementId = Type == PackType.PilotClothing ? 0 : part.ReplacementId,
@@ -758,8 +809,15 @@ namespace Editor {
 				DrawProperty(ref x, ref y, width, property, "Icon");
 
 				if (partType == PartType.PilotClothing) {
-					DrawProperty(ref x, ref y, width, property, "PilotSlot");
-					if ((PilotSlot) property.FindPropertyRelative("PilotSlot").intValue != PilotSlot.Body) {
+					var pilotSlot = (PilotSlot) DrawProperty(ref x, ref y, width, property, "PilotSlot").intValue;
+					if (pilotSlot == PilotSlot.Character) {
+						DrawProperty(ref x, ref y, width, property, "BlockedSlots");
+						DrawProperty(ref x, ref y, width, property, "SeatOffset");
+						if (!EditorGUIUtility.wideMode) {
+							y += offset_;
+						}
+					}
+					else if (pilotSlot != PilotSlot.Body) {
 						DrawProperty(ref x, ref y, width, property, "BodyVariant");
 					}
 				}

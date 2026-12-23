@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e40cfe666e84771b7a249caa74eb593, type: 3}
+  m_Name: __meta
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::Editor.CarPartsMeta
+  SelectedToBuild: 1
+  Name: kino_pilot_character_example
+  Id: 6062395805472391168
+  Type: 6
+  TargetCarId: -1
+  CategoryName: Pilot Characters
+  Description: Custom humanoid pilot
+  PackIcon: {fileID: 2800000, guid: 5bd0655721f52e2408f10fb4205ed3a1, type: 3}
+  Version: 100
+  AllowPartsDump: 1
+  Parts:
+  - Type: 26
+    PilotSlot: 5
+    BodyVariant: 0
+    BlockedSlots: 30
+    SeatOffset: {x: 0, y: 0, z: 0}
+    Prefab: {fileID: 2259989758739136724, guid: fab24f4c6110cb7449c6efacacb49ef4, type: 3}
+    PrefabAlt: {fileID: 0}
+    Icon: {fileID: 2800000, guid: 5bd0655721f52e2408f10fb4205ed3a1, type: 3}
+    ReplacementId: 0
+    SteeringWheelSize: 0.3
+    OverrideTurnSignals: 0
+    OverrideHeadlightsMask: 0
+    OverrideBrakeLight: 0
+    CarNameOverride: 
+    EnabledParts: 8191
+    FrontTrackWidth: 1.5
+    RearTrackWidth: 1.5
+    FrontBaseZ: 0
+    RearBaseZ: 0
+    HeightOffset: 0
+    DefaultParts: []
+    RotorType: 0
+    Id: 125521449
+    Name: Dino
+    FilePath: Assets/Content/CarParts/Examples/PilotCharacter/Dino.prefab
+    FilePathAlt: 
