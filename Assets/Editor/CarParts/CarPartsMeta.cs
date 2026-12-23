@@ -13,7 +13,8 @@ namespace Editor {
 		UniversalInteriorParts,
 		CarParts,
 		Brakes,
-		Tires
+		Tires,
+		PilotClothing
 	}
 
 	public enum PartType {
@@ -45,6 +46,16 @@ namespace Editor {
 		BrakeCaliper,
 
 		Tire,
+		PilotClothing,
+	}
+
+	public enum PilotSlot {
+		Body, Helmet, Gloves, Boots, NeckGuard
+	}
+
+	// Names must match the tokens used by the game body meshes
+	public enum PilotBodyVariant {
+		None, Helmet, Gloves, Boots
 	}
 
 	[Flags]
@@ -94,6 +105,8 @@ namespace Editor {
 		public class Proxy {
 			public int Type;
 			public int Id;
+			public int PilotSlot;
+			public string BodyVariantToken;
 			public int ReplacementId;
 			public string FilePath;
 			public string FilePathAlt;
@@ -121,6 +134,13 @@ namespace Editor {
 		[Tooltip("Type of part.\n"
 		         + "Must match the type of the pack.")]
 		public PartType Type = PartType.Undefined;
+
+		[Tooltip("Wardrobe slot for this skinned pilot prefab. Bones must match the pilot rig by name.")]
+		public PilotSlot PilotSlot;
+
+		[Tooltip("Keep None unless the body clips through this item.\n"
+		         + "Asks the body to use a mesh variant made for such items, if it has one.")]
+		public PilotBodyVariant BodyVariant;
 
 		[Tooltip("Part prefab, can't be null")]
 		public GameObject Prefab;
@@ -209,6 +229,65 @@ namespace Editor {
 			if (forceRegenerateId || Id == 0) {
 				Id = Utils.GetId();
 			}
+		}
+
+		public bool ValidatePilotModel() {
+			if (!Prefab || !Enum.IsDefined(typeof(PilotSlot), PilotSlot)) {
+				return false;
+			}
+
+			var skins = Prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+			if (skins.Length == 0 || (PilotSlot != PilotSlot.Body && skins.Length != 1)) {
+				Debug.LogWarning($"Kino: {Name} requires one skinned renderer (body parts can have multiple variants)");
+				return false;
+			}
+
+			foreach (var skin in skins) {
+				var mesh = skin.sharedMesh;
+				var materials = skin.sharedMaterials;
+				var bones = skin.bones;
+				if (!mesh || bones.Length == 0 || Array.Exists(bones, bone => !bone)
+				    || materials.Length < mesh.subMeshCount || Array.Exists(materials, material => !material)) {
+					Debug.LogWarning($"Kino: {Name}/{skin.name} requires a skinned mesh with bones and materials for all submeshes");
+					return false;
+				}
+			}
+
+			return PilotSlot != PilotSlot.Body || ValidateBodyVariants(skins);
+		}
+
+		private bool ValidateBodyVariants(SkinnedMeshRenderer[] skins) {
+			const string DEFAULT_VARIANT = "Default";
+
+			if (skins.Length == 1) {
+				return true;
+			}
+
+			var names = new HashSet<string>();
+			foreach (var skin in skins) {
+				if (!names.Add(skin.name)) {
+					Debug.LogWarning($"Kino: {Name} has several body variants named '{skin.name}'");
+					return false;
+				}
+
+				if (skin.name == DEFAULT_VARIANT) {
+					continue;
+				}
+
+				foreach (string token in skin.name.Split('_')) {
+					if (token == nameof(PilotBodyVariant.None) || !Enum.IsDefined(typeof(PilotBodyVariant), token)) {
+						Debug.LogWarning($"Kino: {Name} body variant '{skin.name}' will never be used, unknown token '{token}'. Use '{DEFAULT_VARIANT}' or a combination of Helmet, Gloves, Boots, e.g. 'Boots_Gloves'");
+						return false;
+					}
+				}
+			}
+
+			if (!names.Contains(DEFAULT_VARIANT)) {
+				Debug.LogWarning($"Kino: {Name} has several body variants, one of them must be named '{DEFAULT_VARIANT}'");
+				return false;
+			}
+
+			return true;
 		}
 
 		public bool ValidateHierarchy(IReadOnlyCollection<string> forbiddenNames) {
@@ -338,7 +417,7 @@ namespace Editor {
 			var meta = new Proxy {
 				Id = Id,
 				Type = (int) Type,
-				TargetCarId = TargetCarId,
+				TargetCarId = Type == PackType.PilotClothing ? -1 : TargetCarId,
 				Name = Name,
 				CategoryName = CategoryName,
 				Version = Version,
@@ -365,10 +444,12 @@ namespace Editor {
 				var partMeta = new PartMeta.Proxy {
 					Type = (int) part.Type,
 					FilePath = part.FilePath,
-					FilePathAlt = part.FilePathAlt,
+					FilePathAlt = Type == PackType.PilotClothing ? string.Empty : part.FilePathAlt,
+					PilotSlot = (int) part.PilotSlot,
+					BodyVariantToken = part.PilotSlot == PilotSlot.Body || part.BodyVariant == PilotBodyVariant.None ? string.Empty : part.BodyVariant.ToString(),
 					IconPath = string.Empty,
 					Id = part.Id,
-					ReplacementId = part.ReplacementId,
+					ReplacementId = Type == PackType.PilotClothing ? 0 : part.ReplacementId,
 
 					SteeringWheelSize = part.SteeringWheelSize,
 
@@ -424,7 +505,7 @@ namespace Editor {
 			forbiddenInteriorNames_.Clear();
 			var partTypes = Enum.GetValues(typeof(PartType));
 			foreach (object pt in partTypes) {
-				if (pt is PartType.Undefined or PartType.Wheel or PartType.Interior or PartType.Exhaust) {
+				if (pt is PartType.PilotClothing or PartType.Undefined or PartType.Wheel or PartType.Interior or PartType.Exhaust) {
 					continue;
 				}
 
@@ -448,6 +529,13 @@ namespace Editor {
 			}
 
 			foreach (var part in Parts) {
+				if (part.Type == PartType.PilotClothing) {
+					if (!part.ValidatePilotModel()) {
+						valid_ = false;
+					}
+					continue;
+				}
+
 				if (!part.ValidateHierarchy(part.Type == PartType.Interior ? forbiddenInteriorNames_ : forbiddenNames_)) {
 					Debug.LogWarning($"Kino: The hierarchy of part prefab {part.Name} ({part.Id} | {part.Type}) is incorrect, see errors above");
 					valid_ = false;
@@ -502,7 +590,8 @@ namespace Editor {
 				bool isBrake = IsBrakePart(part.Type);
 				bool isTire = part.Type == PartType.Tire;
 
-				if ((Type == PackType.Wheels && !isWheel)
+				if ((Type == PackType.PilotClothing) != (part.Type == PartType.PilotClothing)
+				    || (Type == PackType.Wheels && !isWheel)
 				    || (Type == PackType.UniversalInteriorParts && !isInterior)
 				    || (Type == PackType.CarParts && !isExterior)
 				    || (Type is PackType.Brakes && !isBrake)
@@ -668,7 +757,13 @@ namespace Editor {
 
 				DrawProperty(ref x, ref y, width, property, "Icon");
 
-				if (!isBrake && !isTire) {
+				if (partType == PartType.PilotClothing) {
+					DrawProperty(ref x, ref y, width, property, "PilotSlot");
+					if ((PilotSlot) property.FindPropertyRelative("PilotSlot").intValue != PilotSlot.Body) {
+						DrawProperty(ref x, ref y, width, property, "BodyVariant");
+					}
+				}
+				else if (!isBrake && !isTire) {
 					DrawProperty(ref x, ref y, width, property, "ReplacementId");
 				}
 

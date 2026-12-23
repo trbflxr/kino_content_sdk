@@ -28,6 +28,31 @@ namespace Editor {
 		[Tooltip("Garage scene")]
 		public SceneAsset Scene;
 
+		private const string PilotPoint = "PilotStandPoint";
+
+		[MenuItem("GameObject/Kino/Garage/Pilot customization point", false, 10)]
+		private static void CreatePilotPoint() {
+			var scene = SceneManager.GetActiveScene();
+			var system = Array.Find(scene.GetRootGameObjects(), go => go.name == "Kino.System");
+			if (!system) {
+				system = new GameObject("Kino.System");
+				Undo.RegisterCreatedObjectUndo(system, "Create garage system");
+			}
+
+			var point = system.transform.Find(PilotPoint);
+			if (!point) {
+				point = new GameObject(PilotPoint).transform;
+				Undo.RegisterCreatedObjectUndo(point.gameObject, "Create pilot customization point");
+				point.SetParent(system.transform, false);
+				var spawn = system.transform.Find("Waypoints/Spawn");
+				if (spawn) {
+					point.SetPositionAndRotation(spawn.position, spawn.rotation);
+				}
+			}
+
+			Selection.activeGameObject = point.gameObject;
+		}
+
 		public override bool Validate() {
 			if (string.IsNullOrWhiteSpace(Name)) {
 				Debug.LogError("Kino: Garage name is not set");

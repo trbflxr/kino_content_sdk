@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e40cfe666e84771b7a249caa74eb593, type: 3}
+  m_Name: __meta
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::Editor.CarPartsMeta
+  SelectedToBuild: 1
+  Name: kino_pilot_clothing_example
+  Id: 6050749080064229376
+  Type: 6
+  TargetCarId: -1
+  CategoryName: Pilot Clothing
+  Description: Teal full-face helmet for the pilot wardrobe
+  PackIcon: {fileID: 2800000, guid: e6590b46c027a0f4a9caaf6785b55eb0, type: 3}
+  Version: 100
+  AllowPartsDump: 1
+  Parts:
+  - Type: 26
+    PilotSlot: 1
+    BodyVariantToken: 
+    Prefab: {fileID: 3651304476652157225, guid: 9a9afea6ee761d74d87bb4204e4dfb9c, type: 3}
+    PrefabAlt: {fileID: 0}
+    Icon: {fileID: 2800000, guid: 50e8dd21ed055944daa6571846bb4c16, type: 3}
+    ReplacementId: 0
+    SteeringWheelSize: 0.3
+    OverrideTurnSignals: 0
+    OverrideHeadlightsMask: 0
+    OverrideBrakeLight: 0
+    CarNameOverride: 
+    EnabledParts: 8191
+    FrontTrackWidth: 1.5
+    RearTrackWidth: 1.5
+    FrontBaseZ: 0
+    RearBaseZ: 0
+    HeightOffset: 0
+    DefaultParts: []
+    RotorType: 0
+    Id: 125517719
+    Name: Apex Helmet
+    FilePath: Assets/Content/CarParts/Examples/PilotClothing/Apex Helmet.prefab
+    FilePathAlt: 
